@@ -184,26 +184,26 @@
           <div class="field">
             <div class="field-label">
               <label for="cRange">Concentrazione (c)</label>
-              <span class="field-value editable" id="cVal" title="Doppio click per inserire un valore">0,200 mol/L</span>
+              <span class="field-value editable" id="cVal" title="Doppio click per inserire un valore">0,020 mol/L</span>
             </div>
-            <input type="range" id="cRange" min="0" max="2" step="0.005" value="0.2">
-            <input id="cInput" class="num-input" type="number" min="0" max="2" step="0.001" value="0.2">
+            <input type="range" id="cRange" min="0" max="0.5" step="0.001" value="0.02">
+            <input id="cInput" class="num-input" type="number" min="0" max="10" step="0.001" value="0.02">
           </div>
           <div class="field">
             <div class="field-label">
               <label for="epsRange">Coefficiente di estinzione molare (ε)</label>
-              <span class="field-value editable" id="epsVal" title="Doppio click per inserire un valore">150 L·mol⁻¹·cm⁻¹</span>
+              <span class="field-value editable" id="epsVal" title="Doppio click per inserire un valore">20 L·mol⁻¹·cm⁻¹</span>
             </div>
-            <input type="range" id="epsRange" min="0" max="2000" step="1" value="150">
-            <input id="epsInput" class="num-input" type="number" min="0" max="100000" step="1" value="150">
+            <input type="range" id="epsRange" min="0" max="200" step="1" value="20">
+            <input id="epsInput" class="num-input" type="number" min="0" max="100000" step="1" value="20">
           </div>
           <div class="field">
             <div class="field-label">
               <label for="lRange">Cammino ottico (l)</label>
-              <span class="field-value editable" id="lVal" title="Doppio click per inserire un valore">1,00 cm</span>
+              <span class="field-value editable" id="lVal" title="Doppio click per inserire un valore">0,50 cm</span>
             </div>
-            <input type="range" id="lRange" min="0.1" max="5" step="0.05" value="1">
-            <input id="lInput" class="num-input" type="number" min="0.01" max="20" step="0.01" value="1">
+            <input type="range" id="lRange" min="0.10" max="2.00" step="0.01" value="0.50">
+            <input id="lInput" class="num-input" type="number" min="0.01" max="20" step="0.01" value="0.50">
           </div>
         </div>
 
@@ -237,7 +237,7 @@
             <h2 class="viewer-title">Cuvetta</h2>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <span class="chip" id="chipA">A = 0,300</span>
+            <span class="chip" id="chipA">A = 0,200</span>
             <button class="ico-btn" id="hideViewer" title="Nascondi">×</button>
           </div>
         </div>
@@ -274,23 +274,23 @@
           <div class="result-grid">
             <div class="result-card">
               <div class="result-label">Assorbanza (A)</div>
-              <div class="result-value"><span id="resA">0,300</span></div>
+              <div class="result-value"><span id="resA">0,200</span></div>
             </div>
             <div class="result-card">
               <div class="result-label">Intensità uscente (I)</div>
-              <div class="result-value"><span id="resI">50,12</span><span class="result-unit" id="resIUnit"></span></div>
+              <div class="result-value"><span id="resI">63,10</span><span class="result-unit" id="resIUnit"></span></div>
             </div>
             <div class="result-card">
               <div class="result-label">Trasmittanza (T)</div>
-              <div class="result-value"><span id="resT">50,12</span><span class="result-unit">%</span></div>
+              <div class="result-value"><span id="resT">63,10</span><span class="result-unit">%</span></div>
             </div>
           </div>
           <div class="formula-box">
             <div class="formula">
               <div>A = <span class="hl">ε · l · c</span></div>
-              <div id="formulaA">A = 150 × 1,00 × 0,200 = 30,0</div>
+              <div id="formulaA">A = 20 × 0,50 × 0,020 = 0,200</div>
               <div style="margin-top:8px;">I = <span class="hl">I₀ · 10<sup>−A</sup></span></div>
-              <div id="formulaI">I = 100 × 10<sup>−30,0</sup> = 0,00</div>
+              <div id="formulaI">I = 100 × 10<sup>−0,200</sup> = 63,10</div>
             </div>
           </div>
         </div>
@@ -300,9 +300,9 @@
   <script>
     const $ = (id) => document.getElementById(id);
     const state = {
-      c: 0.2,      // mol/L
-      eps: 150,    // L mol^-1 cm^-1
-      l: 1.0,      // cm
+      c: 0.020,    // mol/L
+      eps: 20,     // L mol^-1 cm^-1
+      l: 0.50,     // cm
       I0: 100,     // arbitrary units
       wl: 520      // nm
     };
@@ -572,13 +572,13 @@
       });
     }
 
-    bindRange('cRange','cInput','c', parseFloat, 0, 2);
+    bindRange('cRange','cInput','c', parseFloat, 0, 10);
     bindRange('epsRange','epsInput','eps', parseFloat, 0, 100000);
     bindRange('lRange','lInput','l', parseFloat, 0.01, 20);
     bindRange('i0Range','i0Input','I0', parseFloat, 0, 100000);
     bindRange('wlRange','wlInput','wl', parseFloat, 380, 750);
 
-    bindEditableValue('cVal','cInput',0,2,parseFloat);
+    bindEditableValue('cVal','cInput',0,10,parseFloat);
     bindEditableValue('epsVal','epsInput',0,100000,parseFloat);
     bindEditableValue('lVal','lInput',0.01,20,parseFloat);
     bindEditableValue('i0Val','i0Input',0,100000,parseFloat);

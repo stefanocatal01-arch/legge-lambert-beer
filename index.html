@@ -409,8 +409,14 @@
     function renderScene(rgb, A, T, I){
       const W=1100, H=520;
       const yMid = 260;
-      const cuvL = 360, cuvR = 760, cuvT = 150, cuvB = 370;
-      const cuvW = cuvR - cuvL;
+      // Cuvette length follows selected optical path l
+      const lMin = 0.10, lMax = 2.00;
+      const minW = 160, maxW = 520;
+      const lVis = clamp(state.l, lMin, lMax);
+      const cuvW = minW + (maxW - minW) * ((lVis - lMin) / (lMax - lMin));
+      const cuvL = 340;
+      const cuvR = cuvL + cuvW;
+      const cuvT = 150, cuvB = 370;
       const wall = 10;
 
       // Beam visual scaling
@@ -513,6 +519,10 @@
           <line x1="${cuvL+wall}" y1="${cuvB+48}" x2="${cuvR-wall}" y2="${cuvB+48}" stroke="#7f95b8" stroke-width="1.8"/>
           <line x1="${cuvL+wall}" y1="${cuvB+40}" x2="${cuvL+wall}" y2="${cuvB+56}" stroke="#7f95b8" stroke-width="1.8"/>
           <line x1="${cuvR-wall}" y1="${cuvB+40}" x2="${cuvR-wall}" y2="${cuvB+56}" stroke="#7f95b8" stroke-width="1.8"/>
+          <line x1="${cuvL+wall}" y1="${cuvB+48}" x2="${cuvL+wall+10}" y2="${cuvB+43}" stroke="#7f95b8" stroke-width="1.4"/>
+          <line x1="${cuvL+wall}" y1="${cuvB+48}" x2="${cuvL+wall+10}" y2="${cuvB+53}" stroke="#7f95b8" stroke-width="1.4"/>
+          <line x1="${cuvR-wall}" y1="${cuvB+48}" x2="${cuvR-wall-10}" y2="${cuvB+43}" stroke="#7f95b8" stroke-width="1.4"/>
+          <line x1="${cuvR-wall}" y1="${cuvB+48}" x2="${cuvR-wall-10}" y2="${cuvB+53}" stroke="#7f95b8" stroke-width="1.4"/>
           <text x="${(cuvL+cuvR)/2}" y="${cuvB+72}" text-anchor="middle" font-size="15" font-weight="800" fill="#506a92" font-family="Manrope,sans-serif">l = ${lText} cm</text>
         </g>
 
